@@ -1,13 +1,79 @@
 {
+  "version": 2,
+  "name": "dashboard-tunas-kiaracondong",
   "cleanUrls": true,
-  "rewrites": [
+  "headers": [
     {
-      "source": "/dashboard_spv_ryan/(.*)",
-      "destination": "/$1"
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
+      ]
     },
     {
-      "source": "/dashboard_spv_ryan",
-      "destination": "/index.html"
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
+      ]
+    },
+    {
+      "source": "/bengkel/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Pragma", "value": "no-cache" },
+        { "key": "Expires", "value": "0" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/spm-fleet",
+      "destination": "/api/spm-data?type=fleet"
+    },
+    {
+      "source": "/api/controlling-data",
+      "destination": "/api/market-issues?__controlling=1"
+    },
+    {
+      "source": "/api/spm-data",
+      "destination": "/api/market-issues?__spm=1"
+    },
+    {
+      "source": "/api/sales-data",
+      "destination": "/api/market-issues?__sales=1"
+    },
+    {
+      "source": "/api/target-model",
+      "destination": "/api/market-issues?__target=1"
+    },
+    {
+      "source": "/api/tiktok-data",
+      "destination": "/api/market-issues?__tiktok=1"
+    },
+    {
+      "source": "/api/snapshot",
+      "destination": "/api/market-issues?__snapshot=1"
+    },
+    {
+      "source": "/bengkel/api/snapshot",
+      "destination": "/api/market-issues?__snapshot=1"
+    },
+    {
+      "source": "/api/carex-rekap",
+      "destination": "/api/market-issues?__carex=1"
     }
   ]
 }
