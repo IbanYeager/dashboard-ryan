@@ -747,10 +747,10 @@
       });
     }
 
-    renderShowroomKpis();
-    renderShowroomKpis();
-    renderShowroomTable();
-    renderShowroomPagination();
+    if (FORCED_AR_SPV) {
+      srSpv = FORCED_AR_SPV;
+    }
+    applyShowroomFilters();
 
     renderBengkelKpis();
     renderBengkelKpis();
